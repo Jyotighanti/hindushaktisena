@@ -1,0 +1,309 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Board of Directors - Hindu Shakti Sena</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Bootstrap & AOS -->
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+  <!-- Local CSS files -->
+  <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+  <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+  <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+  <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <style>
+    /* Logo Splash */
+    #logo-splash {
+      position: fixed; inset: 0; background: #fff; display: flex;
+      justify-content: center; align-items: center; z-index: 9999;
+    }
+    #logo-splash .logo { height: 130px; width: auto; animation: zoomInOut 3s forwards; }
+    @keyframes zoomInOut {
+      0% { transform: scale(0); opacity: 0; }
+      30% { transform: scale(1.2); opacity: 1; }
+      70% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+    @media (max-width: 768px) { #logo-splash .logo { height: 90px; } }
+
+    /* Service Sub-card */
+    .service-sub-card {
+      background: #fff; padding: 30px; border-radius: 15px; text-align: center;
+      box-shadow: 0 0 25px rgba(0,0,0,0.1); transition: transform 0.3s;
+    }
+    .service-sub-card:hover { transform: translateY(-10px); }
+    .service-sub-card .icon { font-size: 40px; color: #f8b500; margin-bottom: 15px; }
+
+    /* Workflow Timeline */
+    .workflow-timeline .workflow-step { display: flex; align-items: flex-start; margin-bottom: 20px; }
+    .workflow-timeline .workflow-icon {
+      width: 50px; height: 50px; background: #f8b500; border-radius: 50%;
+      display: flex; justify-content: center; align-items: center; color: #fff; font-size: 20px; margin-right: 15px; flex-shrink: 0;
+    }
+    .workflow-content h5 { margin-bottom: 5px; }
+
+      /* Ensure consistent hero image size */
+.hero-image {
+  width: 100%;
+  max-width: 500px;   /* control max width */
+  height: 550px;      /* fixed height for all */
+  border-radius: 1rem;
+  object-fit: cover;  /* crop instead of stretching */
+  box-shadow: 0 0 20px rgba(0,0,0,0.15);
+}
+@media (max-width: 768px) {
+  .hero-image {
+    height: 220px;    /* smaller on mobile */
+  }
+}
+
+  </style>
+</head>
+
+<body class="splash-active">
+
+<!-- Logo Splash -->
+<div id="logo-splash">
+  <img src="{% static 'images/logo2.jpg' %}" alt="Logo" class="logo img-fluid">
+</div>
+
+<div class="container header-logo-heading text-center py-3" id="main-header" style="display:none;">
+  <img src="{% static 'images/logo2.jpg' %}" alt="Logo" class="logo img-fluid mb-2" style="height:130px; width:auto;">
+  <h1 class="site-title m-0">Hindu Shakti Sena</h1>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" id="ftco-navbar">
+  <div class="container">
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+      aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="ftco-nav">
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button"
+             data-toggle="dropdown" aria-expanded="false">About Us</a>
+          <ul class="dropdown-menu animate-dropdown" aria-labelledby="aboutDropdown">
+            <li><a class="dropdown-item" href="{% url 'about' %}">Overview</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'board_directors' %}">Board of Directors</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Members</a></li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Events</a></li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Newsletter</a></li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Gallery</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="donationDropdown" role="button"
+             data-toggle="dropdown" aria-expanded="false">Donations</a>
+          <ul class="dropdown-menu animate-dropdown" aria-labelledby="donationDropdown">
+            <li><a class="dropdown-item" href="{% url 'donate' %}">Make a Donation</a></li>
+            <li><a class="dropdown-item" href="{% url 'index' %}">Donors List</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link nowrap-text">The Great Bharat History</a></li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Temple's of Bharat</a></li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Articles</a></li>
+        <li class="nav-item"><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+        <li class="nav-item">
+          <a class="btn btn-outline-light ml-2" href="#"><i class="fas fa-search"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- History Section Start -->
+<div class="container-fluid history py-5">
+  <div class="container py-5">
+    <div class="section-title text-center mx-auto" data-aos="fade-up" data-aos-delay="100" style="max-width: 800px;">
+      <div class="sub-style">
+        <h5 class="sub-title text-primary px-3">Our Heroes</h5>
+      </div>
+      <h1 class="display-5 mb-4">Brave Indian Leaders & Freedom Fighters</h1>
+      <p class="mb-5">Honoring the courage and sacrifice of Indian heroes who fought for freedom and justice, inspiring generations to come.</p>
+    </div>
+
+    <!-- Kittur Rani Chennamma (Card 1) -->
+    <div class="container-fluid py-5 my-5" style="background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%); border-radius: 2rem; margin-bottom: 3rem;">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+            <img src="{% static 'images/chennamma.jpg' %}"  class="hero-image" alt="Kittur Rani Chennamma">
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <h2 class="display-5 mb-4">Kittur Rani Chennamma</h2>
+            <p class="lead mb-4">The fearless queen of Kittur who fought against British colonial rule in the 19th century, symbolizing courage and patriotism.</p>
+            <p>Chennamma became a symbol of resistance after her kingdom faced the threat of annexation by the British East India Company. Despite being heavily outnumbered, she led her army with bravery and strategy, continuing the fight even after losing her son. Her legacy continues to inspire generations of Indians to stand for justice and freedom.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sangolli Rayanna (Card 2) -->
+    <div class="container-fluid py-5 my-5" style="background: linear-gradient(135deg, #e0f7fa 0%, #80deea 100%); border-radius: 2rem; margin-bottom: 3rem;">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+            <img src="{% static 'images/sangolli_rayanna.png' %}" class="hero-image"  alt="Sangolli Rayanna">
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <h2 class="display-5 mb-4">Sangolli Rayanna</h2>
+            <p class="lead mb-4">A valiant warrior and freedom fighter from Karnataka, who fought alongside Kittur Rani Chennamma against British colonizers.</p>
+            <p>After Chennamma's capture by the British, Rayanna continued the struggle for independence, leading guerrilla attacks against colonial forces. Known for his exceptional bravery and loyalty, he became a symbol of unyielding resistance. Rayanna’s efforts inspired local communities to rise against oppression, and his legacy remains a beacon of courage in Karnataka’s history.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- History Section End -->
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <!-- About Section -->
+      <div class="col-md-6 col-lg-3 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+        <h2 class="footer-heading">{{ site_name|default:"Unicare." }}</h2>
+        <p>{{ site_description|default:"A small river named Duden flows by their place and supplies it with the necessary regelialia." }}</p>
+        <ul class="ftco-footer-social p-0">
+          <li><a href="{{ twitter_url|default:'#' }}" title="Twitter"><span class="fa fa-twitter"></span></a></li>
+          <li><a href="{{ facebook_url|default:'#' }}" title="Facebook"><span class="fa fa-facebook"></span></a></li>
+          <li><a href="{{ instagram_url|default:'#' }}" title="Instagram"><span class="fa fa-instagram"></span></a></li>
+        </ul>
+        <p><a href="{% url 'donate' %}" class="btn btn-quarternary">Donate Now</a></p>
+      </div>
+      <!-- Latest News -->
+      <div class="col-md-6 col-lg-3 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="150">
+        <h2 class="footer-heading">Latest News</h2>
+        {% for post in latest_posts %}
+        <div class="block-21 mb-4 d-flex">
+          <a class="img mr-4 rounded" style="background-image: url('{{ post.image.url }}');"></a>
+          <div class="text">
+            <h3 class="heading"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+            <div class="meta">
+              <div><a href="#">{{ post.published_date|date:"M d, Y" }}</a></div>
+              <div><a href="#">{{ post.author }}</a></div>
+              <div><a href="#">{{ post.comments.count }}</a></div>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <p>No recent news available.</p>
+        {% endfor %}
+      </div>
+      <!-- Quick Links -->
+      <div class="col-md-6 col-lg-3 pl-lg-5 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="200">
+        <h2 class="footer-heading">Quick Links</h2>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'index' %}" class="py-2 d-block">Home</a></li>
+          <li><a href="{% url 'about' %}" class="py-2 d-block">About</a></li>
+          <li><a href="{% url 'causes' %}" class="py-2 d-block">Causes</a></li>
+          <li><a href="{% url 'campaigns' %}" class="py-2 d-block">New Campaigns</a></li>
+          <li><a href="{% url 'blog' %}" class="py-2 d-block">Blog</a></li>
+          <li><a href="{% url 'contact' %}" class="py-2 d-block">Contact</a></li>
+        </ul>
+      </div>
+      <!-- Contact Info -->
+      <div class="col-md-6 col-lg-3 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="250">
+        <h2 class="footer-heading">Have a Questions?</h2>
+        <div class="block-23 mb-3">
+          <ul>
+            <li><span class="icon fa fa-map"></span><span class="text">{{ address|default:"203 Fake St. Mountain View, San Francisco, California, USA" }}</span></li>
+            <li><a href="tel:{{ phone }}"><span class="icon fa fa-phone"></span><span class="text">{{ phone|default:"+2 392 3929 210" }}</span></a></li>
+            <li><a href="mailto:{{ email }}"><span class="icon fa fa-paper-plane"></span><span class="text">{{ email|default:"info@yourdomain.com" }}</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-5">
+      <div class="col-md-12 text-center">
+        <p class="copyright">
+          Copyright &copy;<script>document.write(new Date().getFullYear());</script>
+          All rights reserved | Made with <i class="fa fa-heart" aria-hidden="true"></i> by Hindu Shakti Sena
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+  // Defer AOS until after splash hides so first-in-viewport elements animate visibly
+  function initAOS() {
+    AOS.init({
+      duration: 1200,
+      once: false,
+      mirror: true,
+      offset: 80
+    });
+    AOS.refreshHard();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const splash = document.getElementById("logo-splash");
+    const header = document.getElementById("main-header");
+
+    setTimeout(() => {
+      splash.style.display = "none";
+      header.style.display = "block";
+      document.body.classList.remove("splash-active");
+      initAOS();                 // <-- start AOS after splash
+    }, 3000);
+  });
+
+  // If heavy images load later, keep AOS positions correct
+  window.addEventListener("load", function () {
+    setTimeout(() => { AOS.refresh(); }, 50);
+  });
+
+  // Simple dropdown toggle for Bootstrap 4 markup
+  document.querySelectorAll('.nav-item.dropdown .nav-link.dropdown-toggle').forEach(function (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      const menu = this.nextElementSibling;
+      if (menu) menu.classList.toggle('show');
+    });
+  });
+</script>
+
+<!-- Remaining scripts (no duplicates) -->
+<script src="{% static 'js/jquery-migrate-3.0.1.min.js' %}"></script>
+<script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+<script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+<script src="{% static 'js/jquery.stellar.min.js' %}"></script>
+<script src="{% static 'js/jquery.animateNumber.min.js' %}"></script>
+<script src="{% static 'js/bootstrap-datepicker.js' %}"></script>
+<script src="{% static 'js/jquery.timepicker.min.js' %}"></script>
+<script src="{% static 'js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+<script src="{% static 'js/scrollax.min.js' %}"></script>
+<script src="{% static 'lib/easing/easing.min.js' %}"></script>
+<script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+<script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+<script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_MAPS_API_KEY }}&sensor=false"></script>
+<script src="{% static 'js/google-map.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

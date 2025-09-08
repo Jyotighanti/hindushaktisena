@@ -1,0 +1,651 @@
+    {% load static %}
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <title>Board of Directors - Hindu Shakti Sena</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+      <!-- Fonts & Icons -->
+      <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+      <!-- Bootstrap & Animations -->
+      <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+      <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+    <title>Unicare - Free Bootstrap 4 Template by Colorlib</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+        <!-- Local CSS files -->
+        <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+        <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+        <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+        <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+        <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+        <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+        <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+      <style>
+        /* Section Styling */
+        .board-section {
+          padding: 60px 20px;
+          background: #f9f9f9;
+        }
+        .board-section h2 {
+          font-weight: 700;
+          text-align: center;
+          margin-bottom: 50px;
+          color: #c0392b;
+        }
+
+        /* Image Styling */
+        .director-img {
+          width: 100%;
+          max-width: 280px;
+          height: auto;
+          border-radius: 12px;
+          border: 5px solid #c0392b;
+          box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+          transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .director-img:hover {
+          transform: scale(1.05);
+          box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Content Styling */
+        .director-content {
+          background: #fff;
+          border-radius: 12px;
+          padding: 20px;
+          margin-top: 15px;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .director-content:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        .director-content h4 {
+          font-size: 20px;
+          font-weight: 600;
+          margin-bottom: 5px;
+        }
+        .director-content p.position {
+          font-size: 15px;
+          font-weight: 600;
+          color: #c0392b;
+          margin-bottom: 10px;
+        }
+        .director-content p.bio {
+          font-size: 14px;
+          color: #555;
+          line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 767px) {
+          .director-img {
+            max-width: 220px;
+          }
+          .director-content {
+            padding: 15px;
+          }
+        }
+        .heading-section h2 {
+      display: block !important;
+      color: #c0392b !important;
+      font-weight: 700;
+    }
+    .subheading {
+      display: block !important;
+      font-size: 16px;
+      font-weight: 600;
+      color: #555 !important;
+    }
+
+      </style>
+    </head>
+
+    <body>
+
+    <!-- ✅ Navbar here (keep your existing navbar code) -->
+    <div class="wrap">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 d-flex align-items-center">
+                    <p class="mb-0 phone pl-md-2">
+                        <a href="tel:{{ phone_number }}" class="mr-2">
+                            <span class="fa fa-phone mr-1"></span> {{ phone_number }}
+                        </a>
+                    </p>
+                </div>
+                <div class="col-md-6 d-flex justify-content-md-end">
+                    <div class="social-media">
+                        <p class="mb-0 d-flex">
+                            <a href="{{ facebook_url }}" class="d-flex align-items-center justify-content-center">
+                                <span class="fa fa-facebook"><i class="sr-only">Facebook</i></span>
+                            </a>
+                            <a href="{{ twitter_url }}" class="d-flex align-items-center justify-content-center">
+                                <span class="fa fa-twitter"><i class="sr-only">Twitter</i></span>
+                            </a>
+                            <a href="{{ instagram_url }}" class="d-flex align-items-center justify-content-center">
+                                <span class="fa fa-instagram"><i class="sr-only">Instagram</i></span>
+                            </a>
+                            <a href="{{ dribbble_url }}" class="d-flex align-items-center justify-content-center">
+                                <span class="fa fa-dribbble"><i class="sr-only">Dribbble</i></span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logo + Heading stacked vertically -->
+    {% load static %}
+    <div id="logo-splash" class="logo-splash">
+        <img src="{% static 'images/logo2.jpg' %}" alt="Logo" class="logo img-fluid">
+    </div>
+
+    <div class="container header-logo-heading text-center py-3" id="main-header" style="display: none;">
+        <img src="{% static 'images/logo2.jpg' %}" alt="Logo" class="logo img-fluid mb-2" style="height:130px; width:auto;">
+        <h1 class="site-title m-0">Hindu Shakti Sena</h1>
+    </div>
+
+    <style>
+    #logo-splash {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+    #logo-splash .logo {
+        height: 130px;
+        width: auto;
+        animation: zoomInOut 3s forwards;
+    }
+    @keyframes zoomInOut {
+        0% { transform: scale(0); opacity: 0; }
+        30% { transform: scale(1.2); opacity: 1; }
+        70% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(0); opacity: 0; }
+    }
+    @media (max-width: 768px) {
+        #logo-splash .logo { height: 90px; }
+    }
+    </style>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const splash = document.getElementById("logo-splash");
+        const header = document.getElementById("main-header");
+        setTimeout(() => {
+            splash.style.display = "none";
+            header.style.display = "block";
+        }, 3000);
+    });
+    </script>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" id="ftco-navbar">
+      <div class="container">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+          aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="oi oi-menu"></span> Menu
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="ftco-nav">
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button"
+                 data-bs-toggle="dropdown" aria-expanded="false">
+                About Us
+              </a>
+              <ul class="dropdown-menu animate-dropdown" aria-labelledby="aboutDropdown">
+                <li><a class="dropdown-item" href="{% url 'about' %}">Overview</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'board_directors' %}">Board of Directors</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Members</a></li>
+            <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Events</a></li>
+            <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Newsletter</a></li>
+            <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Gallery</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="donationDropdown" role="button"
+                 data-bs-toggle="dropdown" aria-expanded="false">
+                Donations
+              </a>
+              <ul class="dropdown-menu animate-dropdown" aria-labelledby="donationDropdown">
+                <li><a class="dropdown-item" href="{% url 'donate' %}">Make a Donation</a></li>
+                <li><a class="dropdown-item" href="{% url 'index' %}">Donors List</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a href="{% url 'index' %}" class="nav-link nowrap-text">The Great Bharat History</a></li>
+            <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Temple's of Bharat</a></li>
+            <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Articles</a></li>
+            <li class="nav-item"><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+            <li class="nav-item">
+              <a class="btn btn-outline-light ml-2" href="#"><i class="fas fa-search"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <script>
+    document.querySelectorAll('.nav-item.dropdown').forEach(function(dropdown) {
+      const toggle = dropdown.querySelector('.dropdown-toggle');
+      const menu = dropdown.querySelector('.dropdown-menu');
+      toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        menu.classList.toggle('open');
+      });
+    });
+    </script>
+<section class="ftco-section ftco-no-pt">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="row justify-content-center pb-5 mb-3">
+      <div class="col-md-7 heading-section text-center ftco-animate">
+        <span class="subheading">Members</span>
+        <h2>Our Expert Members</h2>
+      </div>
+    </div>
+
+    <!-- Members Grid -->
+    <div class="members-box">
+      {% for member in members %}
+      <div class="member-card">
+        <a href="#" class="member-link">
+          <div class="member-bg"></div>
+
+          <!-- Profile Image -->
+          <div class="member-img">
+            <img src="{{ member.profile_image.url }}" alt="{{ member.full_name }}">
+          </div>
+
+          <!-- Details -->
+          <div class="member-details">
+            <h3 class="member-title">{{ member.full_name }}</h3>
+<!--            <p class="member-info"><strong>Email:</strong> {{ member.email }}</p>-->
+<!--            <p class="member-info"><strong>Phone:</strong> {{ member.phone }}</p>-->
+<!--            {% if member.dob %}-->
+<!--            <p class="member-info"><strong>DOB:</strong> {{ member.dob|date:"d M Y" }}</p>-->
+<!--            {% endif %}-->
+<!--            {% if member.gender %}-->
+<!--            <p class="member-info"><strong>Gender:</strong> {{ member.gender }}</p>-->
+<!--            {% endif %}-->
+<!--            {% if member.address %}-->
+<!--            <p class="member-info"><strong>Address:</strong> {{ member.address }}</p>-->
+<!--            {% endif %}-->
+<!--            <p class="member-info"><strong>Area:</strong> {{ member.area }}</p>-->
+<!--            <p class="member-info"><strong>City:</strong> {{ member.city }}</p>-->
+<!--            <p class="member-info"><strong>Pincode:</strong> {{ member.pincode }}</p>-->
+          </div>
+        </a>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>No members have joined yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<!-- Styles -->
+<style>
+/* Grid Container */
+.members-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 0;
+}
+
+/* Card */
+.member-card {
+  flex: 1 1 calc(25% - 30px);
+  max-width: calc(25% - 30px);
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.member-link {
+  display: block;
+  background: #121212;
+  padding: 30px 20px;
+  position: relative;
+  border-radius: 24px;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.member-link:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  text-decoration: none;
+}
+
+/* Background Circle */
+.member-bg {
+  height: 120px;
+  width: 120px;
+  border-radius: 50%;
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  z-index: 1;
+  transition: transform 0.5s ease;
+}
+.member-link:hover .member-bg {
+  transform: scale(10);
+}
+
+/* Alternating Background Colors */
+.member-card:nth-child(odd) .member-bg {
+    background: #f9b234; /* Yellow for odd cards */
+}
+.member-card:nth-child(even) .member-bg {
+    background: #799ee9; /* Blue for even cards */
+}
+
+/* Image */
+.member-img {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 2;
+  position: relative;
+  border: 4px solid #fff;
+}
+.member-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.member-link:hover .member-img img {
+  transform: scale(1.1);
+}
+
+/* Text Details */
+.member-details {
+  z-index: 2;
+  position: relative;
+  text-align: left;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.member-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: center;
+  color: #fff;   /* ✅ Always white */
+  transition: color 0.4s ease; /* smooth transition */
+}
+
+.member-info {
+  margin: 3px 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.member-link:hover .member-title {
+  color: #000;  /* black on hover */
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .member-card {
+    flex: 1 1 calc(50% - 30px);
+    max-width: calc(50% - 30px);
+  }
+}
+@media (max-width: 575px) {
+  .member-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .member-img {
+    width: 100px;
+    height: 100px;
+  }
+}
+</style>
+
+
+
+
+
+
+<!-- AOS (Animate on Scroll) JS + CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <!-- ✅ Become Member Section -->
+    <section class="ftco-section bg-light" id="membership">
+      <div class="container text-center">
+        <h2 class="mb-4 text-danger">Join Hindu Shakti Sena</h2>
+        <p class="lead text-muted">Become a proud member and contribute to our mission.</p>
+
+        <!-- Become Member Button -->
+        <button id="showFormBtn" class="btn btn-primary px-5 py-2">Become a Member</button>
+
+        <!-- Membership Form -->
+        <div id="membershipFormWrapper" class="mt-4 animate__animated" style="display: none;">
+          <form method="POST" action="{% url 'become_member' %}" enctype="multipart/form-data"
+                class="p-4 bg-white rounded shadow-sm">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Full Name</label>
+                <input type="text" name="full_name" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label>Phone Number</label>
+                <input type="text" name="phone" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label>Date of Birth</label>
+                <input type="date" name="dob" class="form-control">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label>Gender</label>
+                <select name="gender" class="form-control">
+                  <option value="">Select</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label>Address</label>
+                <input type="text" name="address" class="form-control">
+              </div>
+              <div class="col-md-4 mb-3">
+                <label>Area</label>
+                <input type="text" name="area" class="form-control" required>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label>City</label>
+                <input type="text" name="city" class="form-control" required>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label>Pincode</label>
+                <input type="text" name="pincode" class="form-control" required>
+              </div>
+              <!-- New Image Upload Field -->
+              <div class="col-md-12 mb-3">
+                <label>Upload Your Photo</label>
+                <input type="file" name="photo" class="form-control" accept="image/*" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-success px-4">Submit</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const btn = document.getElementById("showFormBtn");
+      const formWrapper = document.getElementById("membershipFormWrapper");
+
+      // Always hide form on load
+      formWrapper.style.display = "none";
+
+      btn.addEventListener("click", function() {
+        if (formWrapper.style.display === "none" || formWrapper.style.display === "") {
+          formWrapper.style.display = "block";
+          formWrapper.classList.remove("animate__fadeOutUp");
+          formWrapper.classList.add("animate__fadeInDown");
+          btn.textContent = "Hide Form";
+        } else {
+          formWrapper.classList.remove("animate__fadeInDown");
+          formWrapper.classList.add("animate__fadeOutUp");
+          setTimeout(() => { formWrapper.style.display = "none"; }, 600);
+          btn.textContent = "Become a Member";
+        }
+      });
+    });
+    </script>
+
+
+    <!-- ✅ Footer here (unchanged) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <!-- About Section -->
+                <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                    <h2 class="footer-heading">{{ site_name|default:"Unicare." }}</h2>
+                    <p>{{ site_description|default:"A small river named Duden flows by their place and supplies it with the necessary regelialia." }}</p>
+                    <ul class="ftco-footer-social p-0">
+                        <li class="ftco-animate"><a href="{{ twitter_url|default:'#' }}" title="Twitter"><span class="fa fa-twitter"></span></a></li>
+                        <li class="ftco-animate"><a href="{{ facebook_url|default:'#' }}" title="Facebook"><span class="fa fa-facebook"></span></a></li>
+                        <li class="ftco-animate"><a href="{{ instagram_url|default:'#' }}" title="Instagram"><span class="fa fa-instagram"></span></a></li>
+                    </ul>
+                    <p><a href="{% url 'donate' %}" class="btn btn-quarternary">Donate Now</a></p>
+                </div>
+                <!-- Latest News -->
+                <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                    <h2 class="footer-heading">Latest News</h2>
+                    {% for post in latest_posts %}
+                    <div class="block-21 mb-4 d-flex">
+                        <a class="img mr-4 rounded" style="background-image: url('{{ post.image.url }}');"></a>
+                        <div class="text">
+                            <h3 class="heading"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+                            <div class="meta">
+                                <div><a href="#">{{ post.published_date|date:"M d, Y" }}</a></div>
+                                <div><a href="#">{{ post.author }}</a></div>
+                                <div><a href="#">{{ post.comments.count }}</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p>No recent news available.</p>
+                    {% endfor %}
+                </div>
+                <!-- Quick Links -->
+                <div class="col-md-6 col-lg-3 pl-lg-5 mb-4 mb-md-0">
+                    <h2 class="footer-heading">Quick Links</h2>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'index' %}" class="py-2 d-block">Home</a></li>
+                        <li><a href="{% url 'about' %}" class="py-2 d-block">About</a></li>
+                        <li><a href="{% url 'causes' %}" class="py-2 d-block">Causes</a></li>
+                        <li><a href="{% url 'campaigns' %}" class="py-2 d-block">New Campaigns</a></li>
+                        <li><a href="{% url 'blog' %}" class="py-2 d-block">Blog</a></li>
+                        <li><a href="{% url 'contact' %}" class="py-2 d-block">Contact</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info -->
+                <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                    <h2 class="footer-heading">Have a Questions?</h2>
+                    <div class="block-23 mb-3">
+                        <ul>
+                            <li><span class="icon fa fa-map"></span><span class="text">{{ address|default:"203 Fake St. Mountain View, San Francisco, California, USA" }}</span></li>
+                            <li><a href="tel:{{ phone }}"><span class="icon fa fa-phone"></span><span class="text">{{ phone|default:"+2 392 3929 210" }}</span></a></li>
+                            <li><a href="mailto:{{ email }}"><span class="icon fa fa-paper-plane"></span><span class="text">{{ email|default:"info@yourdomain.com" }}</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-12 text-center">
+                    <p class="copyright">
+                        Copyright &copy;<script>document.write(new Date().getFullYear());</script>
+                        All rights reserved | Made with <i class="fa fa-heart" aria-hidden="true"></i> by Hindu Shakti Sena
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ✅ Scripts -->
+    <script src="{% static 'js/jquery.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1200,
+        once: true
+      });
+    </script>
+
+    <!-- JS Scripts -->
+    <script src="{% static 'js/jquery.min.js' %}"></script>
+    <script src="{% static 'js/jquery-migrate-3.0.1.min.js' %}"></script>
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+    <script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+    <script src="{% static 'js/jquery.stellar.min.js' %}"></script>
+    <script src="{% static 'js/jquery.animateNumber.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap-datepicker.js' %}"></script>
+    <script src="{% static 'js/jquery.timepicker.min.js' %}"></script>
+    <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'js/scrollax.min.js' %}"></script>
+    <!-- JS (keep WOW.js) -->
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script>new WOW().init();</script>
+    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <!-- Google Maps -->
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_MAPS_API_KEY }}&sensor=false"></script>
+    <script src="{% static 'js/google-map.js' %}"></script>
+
+    <!-- Main JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+
+    </body>
+    </html>

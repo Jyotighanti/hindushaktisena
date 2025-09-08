@@ -1,0 +1,399 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Board of Directors - Hindu Shakti Sena</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Bootstrap & Animations -->
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+<title>Unicare - Free Bootstrap 4 Template by Colorlib</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Local CSS files -->
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<!-- ✅ Navbar here (keep your existing navbar code) -->
+<div class="wrap">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 d-flex align-items-center">
+                <p class="mb-0 phone pl-md-2">
+                    <a href="tel:{{ phone_number }}" class="mr-2">
+                        <span class="fa fa-phone mr-1"></span> {{ phone_number }}
+                    </a>
+                </p>
+            </div>
+            <div class="col-md-6 d-flex justify-content-md-end">
+                <div class="social-media">
+                    <p class="mb-0 d-flex">
+                        <a href="{{ facebook_url }}" class="d-flex align-items-center justify-content-center">
+                            <span class="fa fa-facebook"><i class="sr-only">Facebook</i></span>
+                        </a>
+                        <a href="{{ twitter_url }}" class="d-flex align-items-center justify-content-center">
+                            <span class="fa fa-twitter"><i class="sr-only">Twitter</i></span>
+                        </a>
+                        <a href="{{ instagram_url }}" class="d-flex align-items-center justify-content-center">
+                            <span class="fa fa-instagram"><i class="sr-only">Instagram</i></span>
+                        </a>
+                        <a href="{{ dribbble_url }}" class="d-flex align-items-center justify-content-center">
+                            <span class="fa fa-dribbble"><i class="sr-only">Dribbble</i></span>
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Logo + Heading stacked vertically -->
+{% load static %}
+<div id="logo-splash" class="logo-splash">
+    <img src="{% static 'images/logo2.jpg' %}" alt="Logo" class="logo img-fluid">
+</div>
+
+<div class="container header-logo-heading text-center py-3" id="main-header" style="display: none;">
+    <img src="{% static 'images/logo2.jpg' %}" alt="Logo" class="logo img-fluid mb-2" style="height:130px; width:auto;">
+    <h1 class="site-title m-0">Hindu Shakti Sena</h1>
+</div>
+
+<style>
+#logo-splash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+#logo-splash .logo {
+    height: 130px;
+    width: auto;
+    animation: zoomInOut 3s forwards;
+}
+@keyframes zoomInOut {
+    0% { transform: scale(0); opacity: 0; }
+    30% { transform: scale(1.2); opacity: 1; }
+    70% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0); opacity: 0; }
+}
+@media (max-width: 768px) {
+    #logo-splash .logo { height: 90px; }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const splash = document.getElementById("logo-splash");
+    const header = document.getElementById("main-header");
+    setTimeout(() => {
+        splash.style.display = "none";
+        header.style.display = "block";
+    }, 3000);
+});
+</script>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" id="ftco-navbar">
+  <div class="container">
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+      aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="oi oi-menu"></span> Menu
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="ftco-nav">
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            About Us
+          </a>
+          <ul class="dropdown-menu animate-dropdown" aria-labelledby="aboutDropdown">
+            <li><a class="dropdown-item" href="{% url 'about' %}">Overview</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'board_directors' %}">Board of Directors</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Members</a></li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Events</a></li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Newsletter</a></li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Gallery</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="donationDropdown" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            Donations
+          </a>
+          <ul class="dropdown-menu animate-dropdown" aria-labelledby="donationDropdown">
+            <li><a class="dropdown-item" href="{% url 'donate' %}">Make a Donation</a></li>
+            <li><a class="dropdown-item" href="{% url 'index' %}">Donors List</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link nowrap-text">The Great Bharat History</a></li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Temple's of Bharat</a></li>
+        <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Articles</a></li>
+        <li class="nav-item"><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+        <li class="nav-item">
+          <a class="btn btn-outline-light ml-2" href="#"><i class="fas fa-search"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<script>
+document.querySelectorAll('.nav-item.dropdown').forEach(function(dropdown) {
+  const toggle = dropdown.querySelector('.dropdown-toggle');
+  const menu = dropdown.querySelector('.dropdown-menu');
+  toggle.addEventListener('click', function(e) {
+    e.preventDefault();
+    menu.classList.toggle('open');
+  });
+});
+</script>
+
+<!-- ✅ Donation Section -->
+<section id="donation" class="donation-section py-5" style="background: #f8f9fa;">
+  <div class="container" data-aos="fade-up">
+    <div class="row justify-content-center mb-4">
+      <div class="col-md-8 text-center">
+        <h2 class="mb-3 font-weight-bold text-uppercase">Make a Donation</h2>
+        <p class="lead">Your generous contribution helps us in our mission to preserve culture, support communities, and spread unity.</p>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-lg" data-aos="zoom-in">
+          <div class="card-body p-4">
+            <form id="donation-form">
+              <!-- Name -->
+              <div class="form-group mb-3">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+              </div>
+              <!-- Email -->
+              <div class="form-group mb-3">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+              </div>
+              <!-- Amount -->
+              <div class="form-group mb-3">
+                <label for="amount">Donation Amount (₹)</label>
+                <input type="number" id="amount" class="form-control" placeholder="Enter amount" required>
+              </div>
+              <!-- Payment Options -->
+              <div class="form-group mb-3">
+                <label for="payment-method">Select Payment Method</label>
+                <select id="payment-method" class="form-control" required>
+                  <option value="">-- Choose --</option>
+                  <option value="razorpay">Razorpay</option>
+                  <option value="paypal">PayPal</option>
+                  <option value="stripe">Stripe</option>
+                  <option value="upi">UPI</option>
+                </select>
+              </div>
+              <!-- Donate Button -->
+              <button type="submit" class="btn btn-primary btn-block btn-lg mt-3">
+                <i class="fas fa-donate mr-2"></i> Donate Now
+              </button>
+            </form>
+          </div>
+        </div>
+        <p class="text-center mt-3 small text-muted">Secure payment powered by trusted gateways</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Donation Section Styling */
+.donation-section h2 {
+  font-size: 2rem;
+  color: #d63384;
+  letter-spacing: 1px;
+}
+.donation-section .card {
+  border-radius: 15px;
+}
+.donation-section .btn-primary {
+  background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+  border: none;
+  transition: all 0.3s ease;
+}
+.donation-section .btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+</style>
+
+<!-- Payment Gateway Integration (Dummy Example) -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById("donation-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  const amount = document.getElementById("amount").value * 100; // Razorpay uses paise
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+
+  var options = {
+    "key": "rzp_test_1234567890", // ✅ Replace with your Razorpay Key
+    "amount": amount,
+    "currency": "INR",
+    "name": "Hindu Shakti Sena",
+    "description": "Donation",
+    "image": "{% static 'images/logo2.jpg' %}",
+    "handler": function (response){
+        alert("Thank you! Payment ID: " + response.razorpay_payment_id);
+    },
+    "prefill": {
+        "name": name,
+        "email": email
+    },
+    "theme": {
+        "color": "#d63384"
+    }
+  };
+  var rzp1 = new Razorpay(options);
+  rzp1.open();
+});
+</script>
+
+
+
+<!-- ✅ Footer here (unchanged) -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <!-- About Section -->
+            <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                <h2 class="footer-heading">{{ site_name|default:"Unicare." }}</h2>
+                <p>{{ site_description|default:"A small river named Duden flows by their place and supplies it with the necessary regelialia." }}</p>
+                <ul class="ftco-footer-social p-0">
+                    <li class="ftco-animate"><a href="{{ twitter_url|default:'#' }}" title="Twitter"><span class="fa fa-twitter"></span></a></li>
+                    <li class="ftco-animate"><a href="{{ facebook_url|default:'#' }}" title="Facebook"><span class="fa fa-facebook"></span></a></li>
+                    <li class="ftco-animate"><a href="{{ instagram_url|default:'#' }}" title="Instagram"><span class="fa fa-instagram"></span></a></li>
+                </ul>
+                <p><a href="{% url 'donate' %}" class="btn btn-quarternary">Donate Now</a></p>
+            </div>
+            <!-- Latest News -->
+            <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                <h2 class="footer-heading">Latest News</h2>
+                {% for post in latest_posts %}
+                <div class="block-21 mb-4 d-flex">
+                    <a class="img mr-4 rounded" style="background-image: url('{{ post.image.url }}');"></a>
+                    <div class="text">
+                        <h3 class="heading"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+                        <div class="meta">
+                            <div><a href="#">{{ post.published_date|date:"M d, Y" }}</a></div>
+                            <div><a href="#">{{ post.author }}</a></div>
+                            <div><a href="#">{{ post.comments.count }}</a></div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No recent news available.</p>
+                {% endfor %}
+            </div>
+            <!-- Quick Links -->
+            <div class="col-md-6 col-lg-3 pl-lg-5 mb-4 mb-md-0">
+                <h2 class="footer-heading">Quick Links</h2>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'index' %}" class="py-2 d-block">Home</a></li>
+                    <li><a href="{% url 'about' %}" class="py-2 d-block">About</a></li>
+                    <li><a href="{% url 'causes' %}" class="py-2 d-block">Causes</a></li>
+                    <li><a href="{% url 'campaigns' %}" class="py-2 d-block">New Campaigns</a></li>
+                    <li><a href="{% url 'blog' %}" class="py-2 d-block">Blog</a></li>
+                    <li><a href="{% url 'contact' %}" class="py-2 d-block">Contact</a></li>
+                </ul>
+            </div>
+            <!-- Contact Info -->
+            <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                <h2 class="footer-heading">Have a Questions?</h2>
+                <div class="block-23 mb-3">
+                    <ul>
+                        <li><span class="icon fa fa-map"></span><span class="text">{{ address|default:"203 Fake St. Mountain View, San Francisco, California, USA" }}</span></li>
+                        <li><a href="tel:{{ phone }}"><span class="icon fa fa-phone"></span><span class="text">{{ phone|default:"+2 392 3929 210" }}</span></a></li>
+                        <li><a href="mailto:{{ email }}"><span class="icon fa fa-paper-plane"></span><span class="text">{{ email|default:"info@yourdomain.com" }}</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-md-12 text-center">
+                <p class="copyright">
+                    Copyright &copy;<script>document.write(new Date().getFullYear());</script>
+                    All rights reserved | Made with <i class="fa fa-heart" aria-hidden="true"></i> by Hindu Shakti Sena
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ✅ Scripts -->
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1200,
+    once: true
+  });
+</script>
+
+<!-- JS Scripts -->
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<script src="{% static 'js/jquery-migrate-3.0.1.min.js' %}"></script>
+<script src="{% static 'js/popper.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.min.js' %}"></script>
+<script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+<script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+<script src="{% static 'js/jquery.stellar.min.js' %}"></script>
+<script src="{% static 'js/jquery.animateNumber.min.js' %}"></script>
+<script src="{% static 'js/bootstrap-datepicker.js' %}"></script>
+<script src="{% static 'js/jquery.timepicker.min.js' %}"></script>
+<script src="{% static 'js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+<script src="{% static 'js/scrollax.min.js' %}"></script>
+<!-- JS (keep WOW.js) -->
+<script src="{% static 'lib/wow/wow.min.js' %}"></script>
+<script>new WOW().init();</script>
+<script src="{% static 'lib/easing/easing.min.js' %}"></script>
+<script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+<script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+<script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+<!-- Google Maps -->
+<script src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_MAPS_API_KEY }}&sensor=false"></script>
+<script src="{% static 'js/google-map.js' %}"></script>
+
+<!-- Main JS -->
+<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

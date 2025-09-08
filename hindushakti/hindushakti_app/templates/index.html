@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <title>Unicare - Free Bootstrap 4 Template by Colorlib</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Local CSS files -->
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+<div class="wrap">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 d-flex align-items-center">
+                <p class="mb-0 phone pl-md-2">
+                    <a href="tel:{{ phone_number }}" class="mr-2">
+                        <span class="fa fa-phone mr-1"></span> {{ phone_number }}
+                    </a>
+<!--                    <a href="mailto:{{ email }}">-->
+<!--                        <span class="fa fa-paper-plane mr-1"></span> {{ email }}-->
+<!--                    </a>-->
+                </p>
+            </div>
+            <div class="col-md-6 d-flex justify-content-md-end">
+                <div class="social-media">
+                    <p class="mb-0 d-flex">
+                        <a href="{{ facebook_url }}" class="d-flex align-items-center justify-content-center">
+                            <span class="fa fa-facebook"><i class="sr-only">Facebook</i></span>
+                        </a>
+                        <a href="{{ twitter_url }}" class="d-flex align-items-center justify-content-center">
+                            <span class="fa fa-twitter"><i class="sr-only">Twitter</i></span>
+                        </a>
+                        <a href="{{ instagram_url }}" class="d-flex align-items-center justify-content-center">
+                            <span class="fa fa-instagram"><i class="sr-only">Instagram</i></span>
+                        </a>
+                        <a href="{{ dribbble_url }}" class="d-flex align-items-center justify-content-center">
+                            <span class="fa fa-dribbble"><i class="sr-only">Dribbble</i></span>
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Logo + Heading stacked vertically -->
+{% load static %}
+<!-- Logo Splash Animation -->
+<div id="logo-splash" class="logo-splash">
+    <img src="{% static 'images/logo2.jpg' %}" alt="Logo" class="logo img-fluid">
+</div>
+
+<!-- Actual header after animation -->
+<div class="container header-logo-heading text-center py-3" id="main-header" style="display: none;">
+    <img src="{% static 'images/logo2.jpg' %}" alt="Logo" class="logo img-fluid mb-2" style="height:130px; width:auto;">
+    <h1 class="site-title m-0">Hindu Shakti Sena</h1>
+</div>
+
+<style>
+/* Fullscreen splash */
+#logo-splash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Splash logo */
+#logo-splash .logo {
+    height: 130px;
+    width: auto;
+    animation: zoomInOut 3s forwards;
+}
+
+/* Keyframes for zoom in then zoom out */
+@keyframes zoomInOut {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    30% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #logo-splash .logo {
+        height: 90px;
+    }
+}
+</style>
+
+<script>
+// Wait for the animation to finish, then hide splash and show main header
+document.addEventListener("DOMContentLoaded", function() {
+    const splash = document.getElementById("logo-splash");
+    const header = document.getElementById("main-header");
+
+    // 3 seconds = 3000ms, match animation duration
+    setTimeout(() => {
+        splash.style.display = "none";
+        header.style.display = "block";
+    }, 3000);
+});
+</script>
+
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" id="ftco-navbar">
+  <div class="container">
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+      aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="oi oi-menu"></span> Menu
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="ftco-nav">
+      <ul class="navbar-nav">
+
+        <!-- About Us -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="{% url 'index' %}" id="aboutDropdown" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            About Us
+          </a>
+          <ul class="dropdown-menu animate-dropdown" aria-labelledby="aboutDropdown">
+            <li><a class="dropdown-item" href="{% url 'about' %}">Overview</a></li>
+          </ul>
+        </li>
+
+        <!-- Board of Directors -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'board_directors' %}">Board of Directors</a>
+        </li>
+
+        <!-- Members -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'member' %}">Members</a>
+        </li>
+
+        <!-- Events -->
+        <li class="nav-item">
+          <a href="{% url 'events' %}" class="nav-link">Events</a>
+        </li>
+
+        <!-- Newsletter -->
+        <li class="nav-item">
+          <a href="{% url 'newsletter' %}" class="nav-link">Newsletter</a>
+        </li>
+
+        <!-- Gallery -->
+        <li class="nav-item">
+          <a href="{% url 'index' %}" class="nav-link">Gallery</a>
+        </li>
+
+        <!-- Donations -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="donationDropdown" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            Donations
+          </a>
+          <ul class="dropdown-menu animate-dropdown" aria-labelledby="donationDropdown">
+            <li><a class="dropdown-item" href="{% url 'donate' %}">Make a Donation</a></li>
+            <li><a class="dropdown-item" href="{% url 'index' %}">Donors List</a></li>
+          </ul>
+        </li>
+
+        <!-- The Great Bharat History -->
+        <li class="nav-item">
+          <a href="{% url 'india_history' %}" class="nav-link nowrap-text">The Great Bharat History</a>
+        </li>
+
+        <!-- Temples of Bharat -->
+        <li class="nav-item">
+          <a href="{% url 'index' %}" class="nav-link">Temple's of Bharat</a>
+        </li>
+
+        <!-- Articles -->
+        <li class="nav-item">
+          <a href="{% url 'index' %}" class="nav-link">Articles</a>
+        </li>
+
+        <!-- Contact -->
+        <li class="nav-item">
+          <a href="{% url 'contact' %}" class="nav-link">Contact</a>
+        </li>
+
+        <!-- Search -->
+        <li class="nav-item">
+          <a class="btn btn-outline-light ml-2" href="#">
+            <i class="fas fa-search"></i>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+<script>
+document.querySelectorAll('.nav-item.dropdown').forEach(function(dropdown) {
+  const toggle = dropdown.querySelector('.dropdown-toggle');
+  const menu = dropdown.querySelector('.dropdown-menu');
+
+  toggle.addEventListener('click', function(e) {
+    e.preventDefault(); // prevent default link behavior
+
+    // Toggle open class
+    if (menu.classList.contains('open')) {
+      menu.classList.remove('open'); // close menu
+    } else {
+      menu.classList.add('open'); // open menu
+    }
+  });
+});
+</script>
+
+
+
+<section class="hero-wrap js-fullheight">
+    <div class="home-slider js-fullheight owl-carousel">
+
+        <!-- Slide 1 -->
+        <div class="slider-item js-fullheight" style="background-image:url({% static 'images/bg_1.jpg' %});">
+            <div class="overlay-1"></div><div class="overlay-2"></div><div class="overlay-3"></div><div class="overlay-4"></div>
+            <div class="container">
+                <div class="row no-gutters slider-text js-fullheight align-items-center">
+                    <div class="col-md-10 col-lg-7 ftco-animate">
+                        <div class="text w-100">
+                            <h2>Help the poor in need</h2>
+                            <h1 class="mb-3">Lend the helping hand get involved</h1>
+                            <div class="d-flex meta">
+                                <div>
+                                    <p class="mb-0"><a href="{% url 'volunteer' %}" class="btn btn-secondary py-3 px-2 px-md-4">Become A Volunteer</a></p>
+                                </div>
+                                <a href="#" class="d-flex align-items-center button-link">
+                                    <div class="button-video d-flex align-items-center justify-content-center">
+                                        <span class="fa fa-play"></span>
+                                    </div>
+                                    <span>Watch our video</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slider-item js-fullheight" style="background-image:url({% static 'images/bg_2.jpg' %});">
+            <div class="overlay-1"></div><div class="overlay-2"></div><div class="overlay-3"></div><div class="overlay-4"></div>
+            <div class="container">
+                <div class="row no-gutters slider-text js-fullheight align-items-center">
+                    <div class="col-md-10 col-lg-7 ftco-animate">
+                        <div class="text w-100">
+                            <h2>Raising Hope</h2>
+                            <h1 class="mb-3">Discover Non-Profit Charity Platform</h1>
+                            <div class="d-flex meta">
+                                <div>
+                                    <p class="mb-0"><a href="{% url 'volunteer' %}" class="btn btn-secondary py-3 px-2 px-md-4">Become A Volunteer</a></p>
+                                </div>
+                                <a href="#" class="d-flex align-items-center button-link">
+                                    <div class="button-video d-flex align-items-center justify-content-center">
+                                        <span class="fa fa-play"></span>
+                                    </div>
+                                    <span>Watch our video</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slider-item js-fullheight" style="background-image:url({% static 'images/bg_3.jpg' %});">
+            <div class="overlay-1"></div><div class="overlay-2"></div><div class="overlay-3"></div><div class="overlay-4"></div>
+            <div class="container">
+                <div class="row no-gutters slider-text js-fullheight align-items-center">
+                    <div class="col-md-10 col-lg-7 ftco-animate">
+                        <div class="text w-100">
+                            <h2>Raising Hope</h2>
+                            <h1 class="mb-3">Giving Hope to the Homeless People</h1>
+                            <div class="d-flex meta">
+                                <div>
+                                    <p class="mb-0"><a href="{% url 'volunteer' %}" class="btn btn-secondary py-3 px-2 px-md-4">Become A Volunteer</a></p>
+                                </div>
+                                <a href="#" class="d-flex align-items-center button-link">
+                                    <div class="button-video d-flex align-items-center justify-content-center">
+                                        <span class="fa fa-play"></span>
+                                    </div>
+                                    <span>Watch our video</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!--<section class="ftco-appointment ftco-section ftco-no-pt ftco-no-pb img" style="background-image:url({% static 'images/donation-bg.jpg' %});">-->
+<!--    <div class="overlay"></div>-->
+<!--    <div class="container">-->
+<!--        <div class="row">-->
+
+<!--            &lt;!&ndash; Donation Form &ndash;&gt;-->
+<!--            <div class="col-md-5 order-md-last d-flex align-items-stretch">-->
+<!--                <div class="donation-wrap">-->
+<!--                    <div class="total-donate d-flex align-items-center">-->
+<!--                        <span class="fa flaticon-cleaning"></span>-->
+<!--                        <h4>Donation Campaign <br>are running</h4>-->
+<!--                        <p class="d-flex align-items-center">-->
+<!--                            <span>$</span>-->
+<!--                            <span class="number" data-number="{{ total_donations|default:0 }}">0</span>-->
+<!--                        </p>-->
+<!--                    </div>-->
+
+<!--                    <form action="{% url 'donate' %}" method="post" class="appointment">-->
+<!--                        {% csrf_token %}-->
+<!--                        <div class="row">-->
+
+<!--                            <div class="col-md-12">-->
+<!--                                <div class="form-group">-->
+<!--                                    <label for="name">Full Name</label>-->
+<!--                                    <div class="input-wrap">-->
+<!--                                        <div class="icon"><span class="fa fa-user"></span></div>-->
+<!--                                        <input type="text" name="name" class="form-control" placeholder="" required>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="col-md-12">-->
+<!--                                <div class="form-group">-->
+<!--                                    <label for="email">Email Address</label>-->
+<!--                                    <div class="input-wrap">-->
+<!--                                        <div class="icon"><span class="fa fa-paper-plane"></span></div>-->
+<!--                                        <input type="email" name="email" class="form-control" placeholder="" required>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="col-md-12">-->
+<!--                                <div class="form-group">-->
+<!--                                    <label for="cause">Select Causes</label>-->
+<!--                                    <div class="form-field">-->
+<!--                                        <div class="select-wrap">-->
+<!--                                            <div class="icon"><span class="fa fa-chevron-down"></span></div>-->
+<!--                                            <select name="cause" id="cause" class="form-control" required>-->
+<!--                                                <option value="">Select a cause</option>-->
+<!--                                                <option value="house_washing">House Washing</option>-->
+<!--                                                <option value="roof_cleaning">Roof Cleaning</option>-->
+<!--                                                <option value="driveway_cleaning">Driveway Cleaning</option>-->
+<!--                                                <option value="gutter_cleaning">Gutter Cleaning</option>-->
+<!--                                                <option value="patio_cleaning">Patio Cleaning</option>-->
+<!--                                                <option value="building_cleaning">Building Cleaning</option>-->
+<!--                                                <option value="concrete_cleaning">Concrete Cleaning</option>-->
+<!--                                                <option value="sidewalk_cleaning">Sidewalk Cleaning</option>-->
+<!--                                            </select>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="col-md-12">-->
+<!--                                <div class="form-group">-->
+<!--                                    <label for="amount">Amount</label>-->
+<!--                                    <div class="input-wrap">-->
+<!--                                        <div class="icon"><span class="fa fa-money"></span></div>-->
+<!--                                        <input type="number" name="amount" class="form-control" placeholder="$5" min="1" required>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="col-md-12">-->
+<!--                                <div class="form-group">-->
+<!--                                    <label>Payment Method</label>-->
+<!--                                    <div class="d-lg-flex">-->
+<!--                                        <div class="form-radio mr-3">-->
+<!--                                            <div class="radio">-->
+<!--                                                <label>-->
+<!--                                                    <input type="radio" name="payment_method" value="credit_card" checked>-->
+<!--                                                    <span class="checkmark"></span>-->
+<!--                                                    <span class="fill-control-description">Credit Card</span>-->
+<!--                                                </label>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                        <div class="form-radio mr-3">-->
+<!--                                            <div class="radio">-->
+<!--                                                <label>-->
+<!--                                                    <input type="radio" name="payment_method" value="paypal">-->
+<!--                                                    <span class="checkmark"></span>-->
+<!--                                                    <span class="fill-control-description">Paypal</span>-->
+<!--                                                </label>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                        <div class="form-radio">-->
+<!--                                            <div class="radio">-->
+<!--                                                <label>-->
+<!--                                                    <input type="radio" name="payment_method" value="payoneer">-->
+<!--                                                    <span class="checkmark"></span>-->
+<!--                                                    <span class="fill-control-description">Payoneer</span>-->
+<!--                                                </label>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="col-md-12">-->
+<!--                                <div class="form-group">-->
+<!--                                    <input type="submit" value="Donate Now" class="btn btn-secondary py-3 px-4">-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                        </div>-->
+<!--                    </form>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            &lt;!&ndash; About Section &ndash;&gt;-->
+<!--            <div class="col-md-7 wrap-about py-5">-->
+<!--                <div class="heading-section pr-md-5 pt-md-5">-->
+<!--                    <span class="subheading">Welcome to unicare</span>-->
+<!--                    <h2 class="mb-4">We are here to help everyone in need</h2>-->
+<!--                    <p>{{ about_text|default:"On her way she met a copy. The copy warned..." }}</p>-->
+<!--                </div>-->
+
+<!--                <div class="row my-md-5">-->
+<!--                    <div class="col-md-6 d-flex counter-wrap">-->
+<!--                        <div class="block-18 d-flex">-->
+<!--                            <div class="icon d-flex align-items-center justify-content-center">-->
+<!--                                <span class="flaticon-volunteer"></span>-->
+<!--                            </div>-->
+<!--                            <div class="desc">-->
+<!--                                <div class="text">-->
+<!--                                    <strong class="number" data-number="{{ volunteers_count|default:0 }}">0</strong>-->
+<!--                                </div>-->
+<!--                                <div class="text">-->
+<!--                                    <span>Volunteers</span>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-md-6 d-flex counter-wrap">-->
+<!--                        <div class="block-18 d-flex">-->
+<!--                            <div class="icon d-flex align-items-center justify-content-center">-->
+<!--                                <span class="flaticon-piggy-bank"></span>-->
+<!--                            </div>-->
+<!--                            <div class="desc">-->
+<!--                                <div class="text">-->
+<!--                                    <strong class="number" data-number="{{ trusted_funds|default:0 }}">0</strong>-->
+<!--                                </div>-->
+<!--                                <div class="text">-->
+<!--                                    <span>Trusted Funds</span>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <p><a href="{% url 'volunteer' %}" class="btn btn-secondary btn-outline-secondary">Become A Volunteer</a></p>-->
+<!--            </div>-->
+
+<!--        </div>-->
+<!--    </div>-->
+<!--</section>-->
+
+<!-- Mission & Vision Start -->
+<div class="container-fluid py-5 section-bg">
+  <div class="container py-5">
+    <div class="row g-5 align-items-center">
+
+      <!-- Left Side Image -->
+      <div class="col-lg-5 wow slideInLeft" data-wow-delay="0.2s">
+        <div class="about-img">
+          <img src="{% static 'images/logo2.jpg' %}"
+               class="img-fluid w-100"
+               alt="Mission & Vision">
+        </div>
+      </div>
+
+      <!-- Right Side Mission & Vision -->
+      <div class="col-lg-7 wow slideInRight" data-wow-delay="0.2s">
+        <div class="mv-card">
+          <h3 class="mb-3">Our Mission</h3>
+          <p>
+            Our mission is to spread awareness about the eternal values of Hindu Sanatan Dharma
+            and to inspire individuals to live with dharmic principles, compassion, and service.
+            We are committed to guiding society towards unity, self-respect, and cultural pride
+            while protecting and preserving the traditions that define our heritage.
+          </p>
+
+          <h3 class="mb-3 mt-4">Our Vision</h3>
+          <p>
+            Our vision is to build a strong and united Hindu community rooted in Sanatan values,
+            where every individual feels empowered to uphold Dharma, stand for truth, and
+            contribute towards the welfare of society. We envision a future where the message
+            of harmony, service, and spiritual growth of Sanatan Dharma reaches every home
+            and strengthens generations to come.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Mission & Vision End -->
+
+
+
+
+<section class="ftco-section ftco-no-pt ftco-no-pb">
+    <div class="container">
+        <div class="row no-gutters">
+            <div class="col-md-3 d-flex align-items-stretch">
+                <div class="services zoom-card">
+                    <div class="text text-center bg-secondary">
+                        <h3>Become a <br>Volunteer</h3>
+                        <p>But nothing the copy said could convince her and so it didn’t take long until a few</p>
+                    </div>
+                    <div class="img border-2" style="background-image: url({% static 'images/services-1.jpg' %});">
+                        <div class="icon d-flex align-items-center justify-content-center">
+                            <span class="flaticon-volunteer"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 d-flex align-items-stretch">
+                <div class="services zoom-card">
+                    <div class="text text-center bg-tertiary">
+                        <h3>Quick <br>Fundraising</h3>
+                        <p>But nothing the copy said could convince her and so it didn’t take long until a few</p>
+                    </div>
+                    <div class="img border-3" style="background-image: url({% static 'images/services-2.jpg' %});">
+                        <div class="icon d-flex align-items-center justify-content-center">
+                            <span class="flaticon-piggy-bank"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 d-flex align-items-stretch">
+                <div class="services zoom-card">
+                    <div class="text text-center bg-primary">
+                        <h3>Start <br>Donating</h3>
+                        <p>But nothing the copy said could convince her and so it didn’t take long until a few</p>
+                    </div>
+                    <div class="img border-1" style="background-image: url({% static 'images/services-3.jpg' %});">
+                        <div class="icon d-flex align-items-center justify-content-center">
+                            <span class="flaticon-donation"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 d-flex align-items-stretch">
+                <div class="services zoom-card">
+                    <div class="text text-center bg-quarternary">
+                        <h3>Get <br>Involved</h3>
+                        <p>But nothing the copy said could convince her and so it didn’t take long until a few</p>
+                    </div>
+                    <div class="img border-4" style="background-image: url({% static 'images/services-4.jpg' %});">
+                        <div class="icon d-flex align-items-center justify-content-center">
+                            <span class="flaticon-ecological"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+/* Zoom hover effect for each service card */
+.zoom-card {
+    transition: transform 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+}
+
+.zoom-card:hover {
+    transform: scale(1.08); /* slight zoom */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* nice shadow effect */
+    z-index: 5; /* keeps it above others when zoomed */
+}
+</style>
+
+<!-- Newsletter Start -->
+<div class="container-fluid newsletter overflow-hidden py-5">
+  <div class="container py-5">
+    <div class="section-title text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+      <div class="sub-style">
+        <h5 class="sub-title text-primary px-3">LATEST UPDATES</h5>
+      </div>
+      <h1 class="display-5 mb-4">Our Newsletters</h1>
+      <p class="mb-0">Stay informed with our latest activities, community updates, and inspiring stories that reflect our mission.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Newsletter Item -->
+      <div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="newsletter-item">
+          <div class="newsletter-inner">
+            <img src="{% static 'images/newsletter1.png' %}" class="img-fluid w-100 rounded" alt="Newsletter 1">
+            <div class="newsletter-title-name">
+              <a href="#" class="h4 text-white mb-0">Community Event</a>
+            </div>
+          </div>
+          <div class="newsletter-content bg-secondary rounded-bottom p-4">
+            <a href="#"><h4 class="text-white">Highlights of our recent community program</h4></a>
+            <p class="text-white-50">Catch up on the key moments, activities, and outcomes of our latest event.</p>
+            <a class="btn btn-secondary rounded-pill text-white p-0" href="#">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Repeat more newsletter items -->
+      <div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
+        <div class="newsletter-item">
+          <div class="newsletter-inner">
+            <img src="{% static 'images/newsletter2.png' %}" class="img-fluid w-100 rounded" alt="Newsletter 2">
+            <div class="newsletter-title-name">
+              <a href="#" class="h4 text-white mb-0">Monthly Bulletin</a>
+            </div>
+          </div>
+          <div class="newsletter-content bg-secondary rounded-bottom p-4">
+            <a href="#"><h4 class="text-white">Our August updates and activities</h4></a>
+            <p class="text-white-50">Read our monthly newsletter to stay connected with ongoing initiatives.</p>
+            <a class="btn btn-secondary rounded-pill text-white p-0" href="#">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Repeat more newsletter items -->
+      <div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
+        <div class="newsletter-item">
+          <div class="newsletter-inner">
+            <img src="{% static 'images/newsletter2.png' %}" class="img-fluid w-100 rounded" alt="Newsletter 2">
+            <div class="newsletter-title-name">
+              <a href="#" class="h4 text-white mb-0">Monthly Bulletin</a>
+            </div>
+          </div>
+          <div class="newsletter-content bg-secondary rounded-bottom p-4">
+            <a href="#"><h4 class="text-white">Our August updates and activities</h4></a>
+            <p class="text-white-50">Read our monthly newsletter to stay connected with ongoing initiatives.</p>
+            <a class="btn btn-secondary rounded-pill text-white p-0" href="#">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Newsletter End -->
+
+
+
+{% load static %}
+<section class="events-section">
+
+  <!-- Heading above the circles -->
+  <h1 class="events-heading">Events Organized</h1>
+
+  <div class="circle-wrapper">
+
+    <!-- Big Center Circle -->
+    <div class="circle-item">
+      <a href="{% url 'blood_donation' %}">
+        <div class="circle" style="background-image: url('{% static "images/event4.png" %}');"></div>
+        <span class="circle-label">Blood Donation</span>
+      </a>
+    </div>
+
+    <!-- Surrounding Circles -->
+    <div class="circle-item">
+      <a href="{% url 'events' %}">
+        <div class="circle" style="background-image: url('{% static "images/event2.png" %}');"></div>
+        <span class="circle-label">Tree Plantation</span>
+      </a>
+    </div>
+    <div class="circle-item">
+      <a href="{% url 'events' %}">
+        <div class="circle" style="background-image: url('{% static "images/event1.png" %}');"></div>
+        <span class="circle-label">Food Donation</span>
+      </a>
+    </div>
+    <div class="circle-item">
+      <a href="{% url 'events' %}">
+        <div class="circle" style="background-image: url('{% static "images/event3.png" %}');"></div>
+        <span class="circle-label">Medical Help</span>
+      </a>
+    </div>
+    <div class="circle-item">
+      <a href="{% url 'events' %}">
+        <div class="circle" style="background-image: url('{% static "images/event2.png" %}');"></div>
+        <span class="circle-label">Tree Plantation</span>
+      </a>
+    </div>
+    <div class="circle-item">
+      <a href="{% url 'events' %}">
+        <div class="circle" style="background-image: url('{% static "images/event5.png" %}');"></div>
+        <span class="circle-label">Donation of Knowledge</span>
+      </a>
+    </div>
+    <div class="circle-item">
+      <a href="{% url 'events' %}">
+        <div class="circle" style="background-image: url('{% static "images/event1.png" %}');"></div>
+        <span class="circle-label">Food Donation</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<section class="ftco-section ftco-no-pb">
+    <div class="container">
+        <div class="row justify-content-center pb-5 mb-3">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Our Causes</span>
+                <h2>Donate to charity causes around the world</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-lg-3">
+                <div class="causes causes-2 text-center ftco-animate">
+                    <a href="#" class="img w-100" style="background-image: url({% static 'images/causes-1.jpg' %});"></a>
+                    <div class="text p-3">
+                        <h2><a href="#">Save the poor children from hunger</a></h2>
+                        <p>Far far away, behind the word mountains, far from the countries Vokalia</p>
+                        <div class="goal mb-4">
+                            <p><span>$3,800</span> to go</p>
+                            <div class="progress" style="height:20px">
+                                <div class="progress-bar progress-bar-striped" style="width:70%; height:20px">70%</div>
+                            </div>
+                        </div>
+                        <p><a href="#" class="btn btn-light w-100">Donate Now</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="causes causes-2 text-center ftco-animate">
+                    <a href="#" class="img w-100" style="background-image: url({% static 'images/causes-2.jpg' %});"></a>
+                    <div class="text p-3">
+                        <h2><a href="#">Save the poor children from hunger</a></h2>
+                        <p>Far far away, behind the word mountains, far from the countries Vokalia</p>
+                        <div class="goal mb-4">
+                            <p><span>$3,800</span> to go</p>
+                            <div class="progress" style="height:20px">
+                                <div class="progress-bar progress-bar-striped" style="width:82%; height:20px">82%</div>
+                            </div>
+                        </div>
+                        <p><a href="#" class="btn btn-light w-100">Donate Now</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="causes causes-2 text-center ftco-animate">
+                    <a href="#" class="img w-100" style="background-image: url({% static 'images/causes-3.jpg' %});"></a>
+                    <div class="text p-3">
+                        <h2><a href="#">Save the poor children from hunger</a></h2>
+                        <p>Far far away, behind the word mountains, far from the countries Vokalia</p>
+                        <div class="goal mb-4">
+                            <p><span>$3,800</span> to go</p>
+                            <div class="progress" style="height:20px">
+                                <div class="progress-bar progress-bar-striped" style="width:95%; height:20px">95%</div>
+                            </div>
+                        </div>
+                        <p><a href="#" class="btn btn-light w-100">Donate Now</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="causes causes-2 text-center ftco-animate">
+                    <a href="#" class="img w-100" style="background-image: url({% static 'images/causes-4.jpg' %});"></a>
+                    <div class="text p-3">
+                        <h2><a href="#">Save the poor children from hunger</a></h2>
+                        <p>Far far away, behind the word mountains, far from the countries Vokalia</p>
+                        <div class="goal mb-4">
+                            <p><span>$3,800</span> to go</p>
+                            <div class="progress" style="height:20px">
+                                <div class="progress-bar progress-bar-striped" style="width:75%; height:20px">75%</div>
+                            </div>
+                        </div>
+                        <p><a href="#" class="btn btn-light w-100">Donate Now</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="ftco-counter" id="section-counter">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 mb-5 mb-md-0 text-center text-md-left">
+                <h2 class="font-weight-bold" style="color: #fff; font-size: 22px;">We're on a mission to help all your problems</h2>
+                <a href="#" class="btn btn-white btn-outline-white">Donate Now</a>
+            </div>
+            <div class="col-md-9">
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+                        <div class="block-18 text-center">
+                            <div class="text">
+                                <strong class="number" data-number="88984">0</strong>
+                            </div>
+                            <div class="text">
+                                <span>Donation Campaigns are running</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+                        <div class="block-18 text-center">
+                            <div class="text">
+                                <strong class="number" data-number="65000">0</strong>
+                            </div>
+                            <div class="text">
+                                <span>Professional and kind volunteers</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+                        <div class="block-18 text-center">
+                            <div class="text">
+                                <strong class="number" data-number="77000">0</strong>
+                            </div>
+                            <div class="text">
+                                <span>Funds we raised till now on site</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+                        <div class="block-18 text-center">
+                            <div class="text">
+                                <strong class="number" data-number="50">0</strong>
+                            </div>
+                            <div class="text">
+                                <span>Dedicated Donors</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--Here i stopped-->
+
+<section class="ftco-section testimony-section">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row justify-content-center pb-5">
+            <div class="col-md-7 heading-section heading-section-white text-center ftco-animate">
+                <span class="subheading">Testimony</span>
+                <h2>Happy Clients &amp; Feedbacks</h2>
+            </div>
+        </div>
+        <div class="row ftco-animate">
+            <div class="col-md-12">
+                <div class="carousel-testimony owl-carousel">
+
+                    <div class="item">
+                        <div class="testimony-wrap d-flex">
+                            <div class="user-img" style="background-image: url({% static 'images/person_1.jpg' %})">
+                            </div>
+                            <div class="text pl-4">
+                                <span class="quote d-flex align-items-center justify-content-center">
+                                    <i class="fa fa-quote-left"></i>
+                                </span>
+                                <p class="rate">
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                </p>
+                                <p>Far far away, behind the word mountains, far from the countries Vokalia</p>
+                                <p class="name">Racky Henderson</p>
+                                <span class="position">Father</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="testimony-wrap d-flex">
+                            <div class="user-img" style="background-image: url({% static 'images/person_2.jpg' %})">
+                            </div>
+                            <div class="text pl-4">
+                                <span class="quote d-flex align-items-center justify-content-center">
+                                    <i class="fa fa-quote-left"></i>
+                                </span>
+                                <p class="rate">
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                </p>
+                                <p>Far far away, behind the word mountains, far from the countries Vokalia</p>
+                                <p class="name">Henry Dee</p>
+                                <span class="position">Businesswoman</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="testimony-wrap d-flex">
+                            <div class="user-img" style="background-image: url({% static 'images/person_3.jpg' %})">
+                            </div>
+                            <div class="text pl-4">
+                                <span class="quote d-flex align-items-center justify-content-center">
+                                    <i class="fa fa-quote-left"></i>
+                                </span>
+                                <p class="rate">
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                </p>
+                                <p>Far far away, behind the word mountains, far from the countries Vokalia</p>
+                                <p class="name">Mark Huff</p>
+                                <span class="position">Businesswoman</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="testimony-wrap d-flex">
+                            <div class="user-img" style="background-image: url({% static 'images/person_4.jpg' %})">
+                            </div>
+                            <div class="text pl-4">
+                                <span class="quote d-flex align-items-center justify-content-center">
+                                    <i class="fa fa-quote-left"></i>
+                                </span>
+                                <p class="rate">
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                </p>
+                                <p>Far far away, behind the word mountains, far from the countries Vokalia</p>
+                                <p class="name">Benjie Busk Jr.</p>
+                                <span class="position">Businesswoman</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="testimony-wrap d-flex">
+                            <div class="user-img" style="background-image: url({% static 'images/person_1.jpg' %})">
+                            </div>
+                            <div class="text pl-4">
+                                <span class="quote d-flex align-items-center justify-content-center">
+                                    <i class="fa fa-quote-left"></i>
+                                </span>
+                                <p class="rate">
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                </p>
+                                <p>Far far away, behind the word mountains, far from the countries Vokalia</p>
+                                <p class="name">Ken Bosh</p>
+                                <span class="position">Businesswoman</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        <div class="row justify-content-center pb-5 mb-3">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Our Blog</span>
+                <h2>Latest news from our blog</h2>
+            </div>
+        </div>
+        <div class="row d-flex">
+
+            <div class="col-md-6 col-lg-3 d-flex ftco-animate">
+                <div class="blog-entry align-self-stretch">
+                    <a href="blog-single.html" class="block-20" style="background-image: url('{% static "images/image_1.jpg" %}');">
+                    </a>
+                    <div class="text p-4">
+                        <div class="meta mb-2">
+                            <div><a href="#">July 20, 2020</a></div>
+                            <div><a href="#">Admin</a></div>
+                            <div><a href="#" class="meta-chat"><span class="fa fa-comment"></span> 3</a></div>
+                        </div>
+                        <h3 class="heading"><a href="#">Foods &amp; Water Need in Africa</a></h3>
+                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
+                        <p><a href="#" class="btn btn-secondary">Read more</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 d-flex ftco-animate">
+                <div class="blog-entry align-self-stretch">
+                    <a href="blog-single.html" class="block-20" style="background-image: url('{% static "images/image_2.jpg" %}');">
+                    </a>
+                    <div class="text p-4">
+                        <div class="meta mb-2">
+                            <div><a href="#">July 20, 2020</a></div>
+                            <div><a href="#">Admin</a></div>
+                            <div><a href="#" class="meta-chat"><span class="fa fa-comment"></span> 3</a></div>
+                        </div>
+                        <h3 class="heading"><a href="#">Foods &amp; Water Need in Africa</a></h3>
+                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
+                        <p><a href="#" class="btn btn-secondary">Read more</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 d-flex ftco-animate">
+                <div class="blog-entry align-self-stretch">
+                    <a href="blog-single.html" class="block-20" style="background-image: url('{% static "images/image_3.jpg" %}');">
+                    </a>
+                    <div class="text p-4">
+                        <div class="meta mb-2">
+                            <div><a href="#">July 20, 2020</a></div>
+                            <div><a href="#">Admin</a></div>
+                            <div><a href="#" class="meta-chat"><span class="fa fa-comment"></span> 3</a></div>
+                        </div>
+                        <h3 class="heading"><a href="#">Foods &amp; Water Need in Africa</a></h3>
+                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
+                        <p><a href="#" class="btn btn-secondary">Read more</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 d-flex ftco-animate">
+                <div class="blog-entry align-self-stretch">
+                    <a href="blog-single.html" class="block-20" style="background-image: url('{% static "images/image_4.jpg" %}');">
+                    </a>
+                    <div class="text p-4">
+                        <div class="meta mb-2">
+                            <div><a href="#">July 20, 2020</a></div>
+                            <div><a href="#">Admin</a></div>
+                            <div><a href="#" class="meta-chat"><span class="fa fa-comment"></span> 3</a></div>
+                        </div>
+                        <h3 class="heading"><a href="#">Foods &amp; Water Need in Africa</a></h3>
+                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
+                        <p><a href="#" class="btn btn-secondary">Read more</a></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-no-pt">
+    <div class="container">
+        <div class="row justify-content-center pb-5 mb-3">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Volunteer</span>
+                <h2>Our Expert Volunteer</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-lg-3">
+                <div class="volunteer">
+                    <div class="img" style="background-image: url('{% static "images/team-1.jpg" %}');"></div>
+                    <div class="text text-1">
+                        <h3>Alex Martin</h3>
+                        <span>Volunteer</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="volunteer">
+                    <div class="img" style="background-image: url('{% static "images/team-2.jpg" %}');"></div>
+                    <div class="text text-2">
+                        <h3>Cedrick Brown</h3>
+                        <span>Volunteer</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="volunteer">
+                    <div class="img" style="background-image: url('{% static "images/team-3.jpg" %}');"></div>
+                    <div class="text text-3">
+                        <h3>John Wick</h3>
+                        <span>Volunteer</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="volunteer">
+                    <div class="img" style="background-image: url('{% static "images/team-4.jpg" %}');"></div>
+                    <div class="text text-4">
+                        <h3>Max Love</h3>
+                        <span>Volunteer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-hireme bg-secondary">
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-md-8 col-lg-8 d-flex align-items-center">
+                <div class="w-100">
+                    <h2>{{ hireme_title|default:"Best Way to Make a Difference in the Lives of Others" }}</h2>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-4 d-flex align-items-center justify-content-end">
+                <p class="mb-0">
+                    <a href="{% url 'become_volunteer' %}" class="btn btn-primary py-3 px-4">
+                        {{ hireme_button|default:"Become A Volunteer" }}
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <!-- About Section -->
+            <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                <h2 class="footer-heading">{{ site_name|default:"Unicare." }}</h2>
+                <p>{{ site_description|default:"A small river named Duden flows by their place and supplies it with the necessary regelialia." }}</p>
+                <ul class="ftco-footer-social p-0">
+                    <li class="ftco-animate"><a href="{{ twitter_url|default:'#' }}" title="Twitter"><span class="fa fa-twitter"></span></a></li>
+                    <li class="ftco-animate"><a href="{{ facebook_url|default:'#' }}" title="Facebook"><span class="fa fa-facebook"></span></a></li>
+                    <li class="ftco-animate"><a href="{{ instagram_url|default:'#' }}" title="Instagram"><span class="fa fa-instagram"></span></a></li>
+                </ul>
+                <p><a href="{% url 'donate' %}" class="btn btn-quarternary">Donate Now</a></p>
+            </div>
+
+            <!-- Latest News -->
+            <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                <h2 class="footer-heading">Latest News</h2>
+                {% for post in latest_posts %}
+                <div class="block-21 mb-4 d-flex">
+                    <a class="img mr-4 rounded" style="background-image: url('{{ post.image.url }}');"></a>
+                    <div class="text">
+                        <h3 class="heading"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+                        <div class="meta">
+                            <div><a href="#">{{ post.published_date|date:"M d, Y" }}</a></div>
+                            <div><a href="#">{{ post.author }}</a></div>
+                            <div><a href="#">{{ post.comments.count }}</a></div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No recent news available.</p>
+                {% endfor %}
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-md-6 col-lg-3 pl-lg-5 mb-4 mb-md-0">
+                <h2 class="footer-heading">Quick Links</h2>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'index' %}" class="py-2 d-block">Home</a></li>
+                    <li><a href="{% url 'about' %}" class="py-2 d-block">About</a></li>
+                    <li><a href="{% url 'causes' %}" class="py-2 d-block">Causes</a></li>
+                    <li><a href="{% url 'campaigns' %}" class="py-2 d-block">New Campaigns</a></li>
+                    <li><a href="{% url 'blog' %}" class="py-2 d-block">Blog</a></li>
+                    <li><a href="{% url 'contact' %}" class="py-2 d-block">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                <h2 class="footer-heading">Have a Questions?</h2>
+                <div class="block-23 mb-3">
+                    <ul>
+                        <li><span class="icon fa fa-map"></span><span class="text">{{ address|default:"203 Fake St. Mountain View, San Francisco, California, USA" }}</span></li>
+                        <li><a href="tel:{{ phone }}"><span class="icon fa fa-phone"></span><span class="text">{{ phone|default:"+2 392 3929 210" }}</span></a></li>
+                        <li><a href="mailto:{{ email }}"><span class="icon fa fa-paper-plane"></span><span class="text">{{ email|default:"info@yourdomain.com" }}</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="row mt-5">
+            <div class="col-md-12 text-center">
+                <p class="copyright">
+                    Copyright &copy;<script>document.write(new Date().getFullYear());</script>
+                    All rights reserved | Made with <i class="fa fa-heart" aria-hidden="true"></i> by
+                    <a href="https://colorlib.com" target="_blank">Colorlib.com</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+		
+		
+
+		<!-- loader -->
+	{% load static %}
+
+<!-- Loader -->
+<div id="ftco-loader" class="show fullscreen">
+    <svg class="circular" width="48px" height="48px">
+        <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/>
+        <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/>
+    </svg>
+</div>
+
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+
+<!-- JS Scripts -->
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<script src="{% static 'js/jquery-migrate-3.0.1.min.js' %}"></script>
+<script src="{% static 'js/popper.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.min.js' %}"></script>
+<script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+<script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+<script src="{% static 'js/jquery.stellar.min.js' %}"></script>
+<script src="{% static 'js/jquery.animateNumber.min.js' %}"></script>
+<script src="{% static 'js/bootstrap-datepicker.js' %}"></script>
+<script src="{% static 'js/jquery.timepicker.min.js' %}"></script>
+<script src="{% static 'js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+<script src="{% static 'js/scrollax.min.js' %}"></script>
+<!-- JS (keep WOW.js) -->
+<script src="{% static 'lib/wow/wow.min.js' %}"></script>
+<script>new WOW().init();</script>
+<script src="{% static 'lib/easing/easing.min.js' %}"></script>
+<script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+<script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+<script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+<!-- Google Maps -->
+<script src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_MAPS_API_KEY }}&sensor=false"></script>
+<script src="{% static 'js/google-map.js' %}"></script>
+
+<!-- Main JS -->
+<script src="{% static 'js/main.js' %}"></script>
+
+	</body>
+	</html>
